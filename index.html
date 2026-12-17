@@ -1773,7 +1773,7 @@
 
             <div class="sub-block">
               <div class="sub-title">Ảnh minh chứng Bài 1</div>
-              <div class="gallery-grid" id="gallery-bai1"></div>
+              <div class="gallery-grid cols-3" id="gallery-bai1"></div>
               <div class="doc-links">
                 <button class="btn btn-primary btn-sm" onclick="openDocModal('bai1-to-chuc-du-lieu')">Xem file minh chứng (LMS) · Bài 1A</button>
                 <button class="btn btn-secondary btn-sm" onclick="openDocModal('bai1-thuc-hanh-windows')">Xem file minh chứng (LMS) · Bài 1B</button>
@@ -2163,8 +2163,8 @@
       </div>
       <ol style="font-size:0.9rem; padding-left:18px; margin:0 0 16px;">
         <li>Mở kho GitHub <code>echchienxu/portfolio-tramy</code>.</li>
-        <li>Mở thư mục <code>images/</code> (nếu chưa có thì tạo bằng <em>Add file → Create new file</em>).</li>
-        <li>Tải ảnh của bạn lên với đúng tên tệp ở trên và bấm <strong>Commit changes</strong>.</li>
+        <li>Mở thư mục <code>images/</code> (nếu chưa có thì tạo vỏ bằng <em>Add file → Create new file</em> rồi gõ <code>images/README.txt</code>).</li>
+        <li>Tải ảnh bằng <em>Add file → Upload files</em> với đúng tên tệp ở trên (chú ý không để lặp đuôi <code>.png.png</code> hoặc <code>.jpg.jpg</code>) rồi bấm <strong>Commit changes</strong>.</li>
       </ol>
       <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
         <button class="btn btn-secondary btn-sm" onclick="copyText(document.getElementById('guideFilename').textContent)">Sao chép tên tệp</button>
@@ -2211,7 +2211,7 @@
         bai: '1',
         label: 'Bài 1A',
         title: 'BÁO CÁO: TỔ CHỨC VÀ QUẢN LÝ DỮ LIỆU CÁ NHÂN',
-        path: 'docs/bai1-to-chuc-du-lieu.pdf',
+        path: 'docs/bai1a-to-chuc-du-lieu.pdf',
         externalUrl: '',
         pagesOrFormat: 'PDF · 3 trang',
         status: 'Đạt Mức 4',
@@ -2222,7 +2222,7 @@
         bai: '1',
         label: 'Bài 1B',
         title: 'Bài thực hành 12 bước thao tác File Explorer Windows',
-        path: 'docs/bai1-thuc-hanh-windows.pdf',
+        path: 'docs/bai1b-thao-tac-windows.pdf',
         externalUrl: '',
         pagesOrFormat: 'PDF',
         status: 'Hoàn thiện sau bổ sung',
@@ -2233,7 +2233,7 @@
         bai: '2',
         label: 'Bài 2A',
         title: 'Báo cáo Thực hành Tìm kiếm Nâng cao, Ảnh ngược & Google Scholar',
-        path: 'docs/bai2-tim-kiem-nang-cao.pdf',
+        path: 'docs/bai2a-tim-kiem-nang-cao.pdf',
         externalUrl: '',
         pagesOrFormat: 'PDF · 9 trang',
         status: 'Đạt Mức 4',
@@ -2244,7 +2244,7 @@
         bai: '2',
         label: 'Bài 2B',
         title: 'Báo cáo Đánh giá 10 nguồn theo 5 tiêu chí & Harvard',
-        path: 'docs/bai2-danh-gia-nguon.pdf',
+        path: 'docs/bai2b-danh-gia-10-nguon.pdf',
         externalUrl: '',
         pagesOrFormat: 'PDF',
         status: 'Đạt Mức 4',
@@ -2255,7 +2255,7 @@
         bai: '3',
         label: 'Bài 3',
         title: 'Báo cáo Viết & Tối ưu Prompt (3 tác vụ × 3 phiên bản)',
-        path: 'docs/bai3-ky-nang-prompt.pdf',
+        path: 'docs/bai3-viet-prompt.pdf',
         externalUrl: '',
         pagesOrFormat: 'PDF',
         status: 'Đạt Mức 4',
@@ -2277,7 +2277,7 @@
         bai: '5',
         label: 'Bài 5',
         title: 'Báo cáo Sáng tạo nội dung số & Infographic Pomodoro',
-        path: 'docs/bai5-sang-tao-noi-dung-ai.pdf',
+        path: 'docs/bai5-infographic-pomodoro.pdf',
         externalUrl: '',
         pagesOrFormat: 'PDF',
         status: 'Đạt Mức 4',
@@ -2300,33 +2300,30 @@
       'gallery-bai1': [
         { src: 'images/bai1-truoc-sap-xep.png', alt: 'Trước khi sắp xếp', caption: 'Dữ liệu trước khi sắp xếp', ratio: '16:9 · PNG/JPG' },
         { src: 'images/bai1-sau-sap-xep.png', alt: '5 thư mục gốc sau khi sắp xếp', caption: 'Cấu trúc 5 thư mục gốc sau khi sắp xếp', ratio: '16:9 · PNG/JPG' },
-        { src: 'images/bai1-thu-muc-con.png', alt: 'Thư mục con', caption: 'Thư mục con 01_NhapMon_CNS_AI', ratio: '16:9 · PNG/JPG' },
         { src: 'images/bai1-windows-12buoc.png', alt: 'Thực hành 12 bước Windows', caption: 'Minh chứng 12 bước File Explorer Windows', ratio: '16:9 · PNG/JPG' }
       ],
       'gallery-bai2': [
-        { src: 'images/bai2-search-toantu.png', alt: 'Toán tử Google Search', caption: 'Thực nghiệm toán tử Google Search', ratio: '16:9 · PNG' },
-        { src: 'images/bai2-google-lens-1.png', alt: 'Google Lens 1', caption: 'Google Lens: Bìa sách Tuổi thơ dữ dội', ratio: '16:9 · PNG' },
-        { src: 'images/bai2-google-lens-2.png', alt: 'Google Lens 2', caption: 'Google Lens: Infographic KH, CN & AI', ratio: '16:9 · PNG' },
-        { src: 'images/bai2-google-lens-3.png', alt: 'Google Lens 3', caption: 'Google Lens: Sơ đồ Henri Fayol', ratio: '16:9 · PNG' },
+        { src: 'images/bai2-google-search.png', alt: 'Toán tử Google Search', caption: 'Thực nghiệm toán tử Google Search', ratio: '16:9 · PNG' },
+        { src: 'images/bai2-google-lens.png', alt: 'Google Lens', caption: 'Tìm kiếm hình ảnh ngược Google Lens', ratio: '16:9 · PNG' },
         { src: 'images/bai2-google-scholar.png', alt: 'Google Scholar', caption: 'Google Scholar (2022–2026)', ratio: '16:9 · PNG' }
       ],
       'gallery-bai3': [
-        { src: 'images/bai3-prompt-tacvu1.png', alt: 'Prompt tác vụ 1', caption: 'Kết quả thực nghiệm Tác vụ 1', ratio: '16:9 · PNG' },
-        { src: 'images/bai3-prompt-tacvu2.png', alt: 'Prompt tác vụ 2', caption: 'Kết quả thực nghiệm Tác vụ 2', ratio: '16:9 · PNG' },
-        { src: 'images/bai3-prompt-tacvu3.png', alt: 'Prompt tác vụ 3', caption: 'Kết quả thực nghiệm Tác vụ 3', ratio: '16:9 · PNG' }
+        { src: 'images/bai3-prompt-1.png', alt: 'Prompt tác vụ 1', caption: 'Kết quả thực nghiệm Tác vụ 1', ratio: '16:9 · PNG' },
+        { src: 'images/bai3-prompt-2.png', alt: 'Prompt tác vụ 2', caption: 'Kết quả thực nghiệm Tác vụ 2', ratio: '16:9 · PNG' },
+        { src: 'images/bai3-prompt-3.png', alt: 'Prompt tác vụ 3', caption: 'Kết quả thực nghiệm Tác vụ 3', ratio: '16:9 · PNG' }
       ],
       'gallery-bai4': [
         { src: 'images/bai4-trello.png', alt: 'Trello Nhóm 17', caption: 'Bảng công việc Trello Nhóm 17', ratio: '16:9 · PNG' },
         { src: 'images/bai4-drive-docs.png', alt: 'Drive và Docs', caption: 'Google Drive & Docs Version History', ratio: '16:9 · PNG' },
-        { src: 'images/bai4-meet-zalo.png', alt: 'Google Meet và Zalo', caption: 'Trao đổi Zalo & Họp Google Meet', ratio: '16:9 · PNG' }
+        { src: 'images/bai4-zalo-meet.png', alt: 'Google Meet và Zalo', caption: 'Trao đổi Zalo & Họp Google Meet', ratio: '16:9 · PNG' }
       ],
       'gallery-bai5': [
         { src: 'images/bai5-infographic-pomodoro.png', alt: 'Infographic Pomodoro', caption: 'Ấn phẩm Infographic Pomodoro', ratio: 'Tỷ lệ dọc · PNG' },
-        { src: 'images/bai5-phan-bien-loi-ai.png', alt: 'Phản biện lỗi AI', caption: 'Phát hiện lỗi đồng hồ 25–0–50 & thời lượng', ratio: '16:9 · PNG' }
+        { src: 'images/bai5-canva-quytrinh.png', alt: 'Quy trình Canva AI', caption: 'Quy trình Canva AI & Phản biện lỗi', ratio: '16:9 · PNG' }
       ],
       'gallery-bai6': [
         { src: 'images/bai6-infographic-6nguyentac.png', alt: 'Infographic 6 nguyên tắc vàng', caption: 'Infographic 6 nguyên tắc vàng sử dụng AI', ratio: 'PNG sắc nét' },
-        { src: 'images/bai6-nhat-ky-ai.png', alt: 'Nhật ký AI 3 bước', caption: 'Nhật ký minh bạch AI 3 bước', ratio: '16:9 · PNG' }
+        { src: 'images/bai6-nhatky-ai.png', alt: 'Nhật ký AI 3 bước', caption: 'Nhật ký minh bạch AI 3 bước', ratio: '16:9 · PNG' }
       ]
     };
 
