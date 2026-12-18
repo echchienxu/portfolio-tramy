@@ -1375,8 +1375,28 @@
     }
 
     /* MINH CHỨNG LMS & TRÌNH XEM PDF */
+const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    function getDocLinks(file) {
+      const rawUrl = file.externalUrl || file.path;
+      const canUseViewer = !file.externalUrl && location.protocol !== 'file:';
+      const absUrl = /^https?:\/\//i.test(rawUrl)
+        ? rawUrl
+        : new URL(rawUrl, location.protocol === 'file:' ? PORTFOLIO_URL : window.location.href).href;
+      const viewerEmbedUrl = canUseViewer
+        ? 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(absUrl)
+        : rawUrl;
+      const viewerTabUrl = canUseViewer
+        ? 'https://docs.google.com/gview?url=' + encodeURIComponent(absUrl)
+        : rawUrl;
+      return { rawUrl, viewerEmbedUrl, viewerTabUrl };
+    }
+
     function renderLMSGrid() {
-      document.getElementById('lmsGrid').innerHTML = LMS_FILES.map((f) => `
+      document.getElementById('lmsGrid').innerHTML = LMS_FILES.map((f) => {
+        const { rawUrl, viewerTabUrl } = getDocLinks(f);
+        const tabHref = IS_MOBILE ? viewerTabUrl : rawUrl;
+        return `
         <div class="lms-card" data-bai="${f.bai}">
           <div>
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
@@ -1390,9 +1410,11 @@
           </div>
           <div class="lms-actions">
             <button class="btn btn-primary btn-sm" onclick="openDocModal('${f.id}')">Xem bài làm</button>
-            <a class="btn btn-secondary btn-sm" href="${f.externalUrl || f.path}" target="_blank" rel="noopener">Mở tab mới</a>
+            <a class="btn btn-secondary btn-sm" href="${tabHref}" target="_blank" rel="noopener">Mở tab mới</a>
+            <a class="btn btn-soft btn-sm" href="${rawUrl}" download="${f.fileLabel}">Tải PDF</a>
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
 
     function filterLMS(bai, btn) {
@@ -1404,21 +1426,26 @@
     async function openDocModal(id) {
       const file = LMS_FILES.find((f) => f.id === id);
       if (!file) return;
-      const url = file.externalUrl || file.path;
+      const { rawUrl, viewerEmbedUrl, viewerTabUrl } = getDocLinks(file);
+      const embedSrc = IS_MOBILE ? viewerEmbedUrl : rawUrl;
+      const tabHref = IS_MOBILE ? viewerTabUrl : rawUrl;
+
       document.getElementById('docModalTitle').textContent = `${file.label}: ${file.title}`;
       document.getElementById('docModalMeta').textContent = `${file.pagesOrFormat} · ${file.status}`;
-      document.getElementById('docOpenNewTab').href = url;
+      document.getElementById('docOpenNewTab').href = tabHref;
       const wrap = document.getElementById('docFrameWrap');
       wrap.innerHTML = `<div class="doc-missing-state">Đang tải tài liệu...</div>`;
       openModal('docModal');
 
       if (file.externalUrl || location.protocol === 'file:') {
-        wrap.innerHTML = `<iframe src="${url}" title="${escapeHtml(file.title)}"></iframe>`;
+        wrap.innerHTML = `<iframe src="${embedSrc}" title="${escapeHtml(file.title)}"></iframe>`;
         return;
       }
       try {
-        const res = await fetch(url, { method: 'HEAD' });
-        wrap.innerHTML = res.ok ? `<iframe src="${url}" title="${escapeHtml(file.title)}"></iframe>` : renderMissingDocHtml(file.title);
+        const res = await fetch(rawUrl, { method: 'HEAD' });
+        wrap.innerHTML = res.ok
+          ? `<iframe src="${embedSrc}" title="${escapeHtml(file.title)}"></iframe>`
+          : renderMissingDocHtml(file.title);
       } catch (err) {
         wrap.innerHTML = renderMissingDocHtml(file.title);
       }
