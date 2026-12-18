@@ -13,7 +13,7 @@
 
   <style>
     /* =====================================================================
-1. HỆ THỐNG MÀU SẮC BE / KEM / CÁT / ESPRESSO (WARM EDITORIAL)
+       1. HỆ THỐNG MÀU SẮC BE / KEM / CÁT / ESPRESSO (WARM EDITORIAL)
        ===================================================================== */
     :root {
       --bg-page: #F7F2E8;
@@ -119,7 +119,7 @@
     }
 
     /* =====================================================================
-2. THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY NAVBAR)
+       2. THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY NAVBAR)
        ===================================================================== */
     .navbar {
       position: sticky;
@@ -299,7 +299,7 @@
     }
 
     /* =====================================================================
-3. LAYOUT & SPA SECTIONS
+       3. LAYOUT & SPA SECTIONS
        ===================================================================== */
     main {
       padding: 36px 0 68px;
@@ -387,6 +387,12 @@
       color: var(--text);
     }
 
+    .heading-with-num {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .page-header-banner {
       background: linear-gradient(135deg, #EFE7D8 0%, #E6DAC4 100%);
       color: var(--text);
@@ -411,7 +417,7 @@
     }
 
     /* =====================================================================
-4. TRANG 1: GIỚI THIỆU
+       4. TRANG 1: GIỚI THIỆU
        ===================================================================== */
     .hero-card {
       display: grid;
@@ -610,6 +616,7 @@
       display: grid;
       place-items: center;
       border: 1px solid var(--border-strong);
+      flex-shrink: 0;
     }
 
     .purpose-item {
@@ -665,7 +672,7 @@
     }
 
     /* =====================================================================
-5. TRANG 2: DỰ ÁN (6 BÀI TẬP)
+       5. TRANG 2: DỰ ÁN (6 BÀI TẬP)
        ===================================================================== */
     .stats-bar {
       display: grid;
@@ -1100,7 +1107,7 @@
     }
 
     /* =====================================================================
-6. TRANG 3: MINH CHỨNG BÀI LÀM (#minh-chung)
+       6. TRANG 3: MINH CHỨNG BÀI LÀM (#minh-chung)
        ===================================================================== */
     .lms-grid {
       display: grid;
@@ -1152,7 +1159,7 @@
     }
 
     /* =====================================================================
-7. TRANG 4: TỔNG KẾT TIMELINE
+       7. TRANG 4: TỔNG KẾT TIMELINE & DANH SÁCH PHẢN ÁNH
        ===================================================================== */
     .timeline {
       display: flex;
@@ -1181,8 +1188,18 @@
       border-radius: 10px;
     }
 
+    .summary-list {
+      margin: 0;
+      padding-left: 19px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+
     /* =====================================================================
-8. MODALS (LIGHTBOX, DOC VIEWER, IMAGE GUIDE, TOAST)
+       8. MODALS (LIGHTBOX, DOC VIEWER, IMAGE GUIDE, TOAST)
        ===================================================================== */
     .modal-overlay {
       position: fixed;
@@ -1366,7 +1383,7 @@
     }
 
     /* =====================================================================
-9. RESPONSIVE
+       9. RESPONSIVE
        ===================================================================== */
     @media (max-width: 960px) {
       .hero-card { grid-template-columns: 1fr; padding: 28px 24px; }
@@ -1387,7 +1404,7 @@
     }
 
     /* =====================================================================
-10. IN / XUẤT PDF CHUẨN A4
+       10. IN / XUẤT PDF CHUẨN A4
        ===================================================================== */
     @page {
       size: A4 portrait;
@@ -2050,40 +2067,103 @@
     <section id="page-tong-ket" class="page-section">
       <div class="page-header-banner">
         <span class="badge badge-sand" style="margin-bottom:10px;">Trang 4 · Phản ánh cá nhân</span>
-        <h1>Tổng kết hành trình năng lực số</h1>
-        <p>Nhìn lại bước tiến qua 6 bài học từ quản trị dữ liệu cá nhân cơ bản đến ứng dụng trí tuệ nhân tạo có trách nhiệm và liêm chính học thuật.</p>
+        <h1>Tổng kết hành trình thực hiện Portfolio</h1>
+        <p>Ghi lại trải nghiệm cá nhân, những kiến thức – kỹ năng cốt lõi đã tích lũy, điểm tâm đắc nhất và các thách thức thực tế khi tự tay xây dựng Portfolio học phần từ 6 bài tập rời rạc thành một website hoàn chỉnh.</p>
       </div>
 
+      <!-- 1. TRẢI NGHIỆM & CẢM NHẬN CÁ NHÂN -->
       <div class="card section-block" style="margin-top:0;">
-        <div class="section-heading"><h2>Hành trình 6 cột mốc học tập</h2></div>
-        <div class="timeline">
-          <div class="tl-item"><div class="tl-badge">Bài 1</div><div><strong>Quản trị dữ liệu cá nhân:</strong> Chuẩn hóa 5 thư mục gốc, quy tắc đặt tên gạch dưới <code>_</code>, dọn &gt;85% tệp và sao lưu 2 lớp an toàn.</div></div>
-          <div class="tl-item"><div class="tl-badge">Bài 2</div><div><strong>Tìm kiếm &amp; thẩm định học thuật:</strong> Thành thạo toán tử nâng cao, Google Lens, Google Scholar (2022–2026) và phát hiện lỗi toán tử <code>NOT</code>.</div></div>
-          <div class="tl-item"><div class="tl-badge">Bài 3</div><div><strong>Kỹ nghệ viết Prompt:</strong> Thực nghiệm 9 phiên bản câu lệnh theo Role, CoT, Few-shot và thang nhận thức Bloom.</div></div>
-          <div class="tl-item"><div class="tl-badge">Bài 4</div><div><strong>Điều phối nhóm trực tuyến:</strong> Trưởng nhóm 17 vận hành Trello, Drive, Docs, Zalo và Google Meet cho 5 thành viên.</div></div>
-          <div class="tl-item"><div class="tl-badge">Bài 5</div><div><strong>Sáng tạo nội dung AI:</strong> Phối hợp ChatGPT → DALL-E → Canva AI và kiểm duyệt phản biện lỗi đồng hồ <code>25–0–50</code>.</div></div>
-          <div class="tl-item"><div class="tl-badge">Bài 6</div><div><strong>AI có trách nhiệm:</strong> Đối sánh chính sách 3 trường đại học, lập nhật ký minh bạch và đúc kết 6 nguyên tắc vàng.</div></div>
+        <div class="section-heading">
+          <div class="heading-with-num">
+            <div class="goal-num">01</div>
+            <h2>Trải nghiệm và cảm nhận cá nhân</h2>
+          </div>
+          <span class="badge badge-sand">Góc nhìn người thực hiện</span>
+        </div>
+        <p>Trước học phần này, mình quen làm bài thuyết trình hay ấn phẩm trực quan bằng các công cụ kéo – thả như Canva hơn là đụng vào mã nguồn. Vì vậy, khi quyết định chọn hướng tự dựng một trang web Portfolio riêng bằng HTML/CSS rồi đưa lên GitHub và Vercel thay vì nộp một tệp báo cáo tĩnh, ban đầu mình vừa hào hứng vừa khá lo vì sợ không kiểm soát được lỗi kỹ thuật.</p>
+        <p>Quá trình gom lại toàn bộ 6 bài thực hành (tương ứng 8 tệp nộp LMS) giống như một lần "tổng kiểm kê" cách học của chính mình suốt học kỳ. Đọc lại từng bài cũ để đưa lên web giúp mình nhận ra nhiều chi tiết trước đây làm chưa trọn vẹn — từ quy tắc đặt tên tệp, giới hạn của toán tử <code>NOT</code> trên Google Search cho đến những lỗi nhỏ khi nhờ AI vẽ đồ họa. Nhờ vậy, mình không chỉ chép lại bài đã nộp mà có thêm cơ hội rà soát, chỉnh sửa và nhìn lại tiến bộ của bản thân rõ hơn.</p>
+        <p>Khoảnh khắc tự tay thay đổi bảng màu từ tím pastel sang tông Be – Kem – Espresso đúng tinh thần học thuật tối giản, rồi thấy đường link <code>portfolio-tramy-xi.vercel.app</code> hiển thị trọn vẹn từ ảnh đại diện đến trình xem PDF trực tiếp ngay trên mạng, mình cảm thấy mọi công sức bỏ ra đều rất xứng đáng. Dự án này cho mình cảm giác lần đầu tiên thực sự làm chủ một sản phẩm số hoàn chỉnh từ khâu nội dung, thẩm mỹ đến kỹ thuật triển khai.</p>
+        <div class="callout-sand" style="margin-top:16px;">
+          <div class="callout-title">Cảm nhận đọng lại sau dự án</div>
+          <p>Điều quý nhất mình nhận được không chỉ là một đường link nộp bài, mà là sự tự tin khi đối mặt với công cụ mới: bình tĩnh đọc lỗi, tìm nguyên nhân gốc rễ, chỉnh sửa từng bước nhỏ cho tới khi sản phẩm chạy đúng ý.</p>
         </div>
       </div>
 
-      <div class="grid-3 section-block">
-        <div class="card">
-          <span class="badge badge-ok" style="margin-bottom:10px;">Tâm đắc nhất</span>
-          <h3>Tư duy hệ thống</h3>
-          <p>Chuyển từ lưu trữ, tìm kiếm theo cảm tính sang quy trình chuẩn hóa có thể áp dụng ngay cho mọi môn học đại học.</p>
+      <!-- 2. KIẾN THỨC & KỸ NĂNG QUAN TRỌNG NHẤT -->
+      <div class="card section-block">
+        <div class="section-heading">
+          <div class="heading-with-num">
+            <div class="goal-num">02</div>
+            <h2>Kiến thức và kỹ năng quan trọng nhất đã học được</h2>
+          </div>
+          <span class="badge badge-ok">4 nhóm năng lực cốt lõi</span>
         </div>
-        <div class="card">
-          <span class="badge badge-crit" style="margin-bottom:10px;">Tư duy phản biện</span>
-          <h3>Bắt lỗi thực tế của AI</h3>
-          <p>Không phụ thuộc thụ động vào công cụ: tự phát hiện giới hạn toán tử <code>NOT</code> trên Google và lỗi sinh số liệu trên Canva AI.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>1. Quản trị dữ liệu &amp; tìm kiếm học thuật có kiểm chứng</h4>
+            <p>Biết thiết kế cây thư mục phân cấp, đặt tên tệp nhất quán bằng dấu gạch dưới <code>_</code>, sao lưu 2 lớp (đám mây và thiết bị ngoài). Quan trọng hơn, mình thành thạo kết hợp toán tử nâng cao trên Google Search, Google Lens và bộ lọc Google Scholar (2022–2026) gắn với 5 tiêu chí thẩm định nguồn và trích dẫn Harvard.</p>
+          </div>
+          <div class="mini-card">
+            <h4>2. Kỹ nghệ viết Prompt &amp; tư duy phản biện trước AI</h4>
+            <p>Chuyển từ cách hỏi chung chung sang cấu trúc có vai trò (Role), ngữ cảnh, Few-shot, Chain-of-Thought và thang nhận thức Bloom. Đồng thời hình thành phản xạ kiểm duyệt: không tin ngay kết quả AI trả về mà luôn tự đối chiếu số liệu, watermark và logic hình ảnh trước khi sử dụng.</p>
+          </div>
+          <div class="mini-card">
+            <h4>3. Điều phối cộng tác số &amp; liêm chính học thuật</h4>
+            <p>Rèn luyện năng lực tổ chức làm việc nhóm trực tuyến qua Trello, Google Drive/Docs, Zalo và Google Meet với vai trò Trưởng nhóm 17; nắm rõ ranh giới sử dụng AI minh bạch, cách ghi nhật ký AI 3 bước và 6 nguyên tắc vàng để giữ chuẩn mực liêm chính trong môi trường đại học.</p>
+          </div>
+          <div class="mini-card">
+            <h4>4. Tư duy xây dựng &amp; vận hành website thực tế</h4>
+            <p>Đây là nhóm kỹ năng mới mẻ nhất thu được trực tiếp từ dự án Portfolio: đọc hiểu bố cục HTML/CSS, tổ chức tài nguyên theo thư mục <code>images/</code> – <code>docs/</code> trên GitHub, kết nối triển khai tự động qua Vercel và tối ưu trang web để xuất PDF khổ A4 gọn gàng.</p>
+          </div>
         </div>
-        <div class="card">
-          <span class="badge badge-warn" style="margin-bottom:10px;">Thách thức &amp; Bài học</span>
-          <h3>Điều phối đa nền tảng</h3>
-          <p>Cân bằng tiến độ nhóm 5 người, xử lý đồng bộ OneDrive và giữ tính nhất quán hình thức trên toàn bộ báo cáo.</p>
+
+        <div style="margin-top:24px;">
+          <h3 style="font-size:1.05rem; color:var(--accent-dark); margin-bottom:12px;">Tóm lược 6 cột mốc học tập đã đưa vào Portfolio</h3>
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-badge">Bài 1</div><div><strong>Quản trị dữ liệu cá nhân:</strong> Chuẩn hóa 5 thư mục gốc, quy tắc đặt tên gạch dưới <code>_</code>, dọn &gt;85% tệp và sao lưu 2 lớp an toàn.</div></div>
+            <div class="tl-item"><div class="tl-badge">Bài 2</div><div><strong>Tìm kiếm &amp; thẩm định học thuật:</strong> Thành thạo toán tử nâng cao, Google Lens, Google Scholar (2022–2026) và phát hiện lỗi toán tử <code>NOT</code>.</div></div>
+            <div class="tl-item"><div class="tl-badge">Bài 3</div><div><strong>Kỹ nghệ viết Prompt:</strong> Thực nghiệm 9 phiên bản câu lệnh theo Role, CoT, Few-shot và thang nhận thức Bloom.</div></div>
+            <div class="tl-item"><div class="tl-badge">Bài 4</div><div><strong>Điều phối nhóm trực tuyến:</strong> Trưởng nhóm 17 vận hành Trello, Drive, Docs, Zalo và Google Meet cho 5 thành viên.</div></div>
+            <div class="tl-item"><div class="tl-badge">Bài 5</div><div><strong>Sáng tạo nội dung AI:</strong> Phối hợp ChatGPT → DALL-E → Canva AI và kiểm duyệt phản biện lỗi đồng hồ <code>25–0–50</code>.</div></div>
+            <div class="tl-item"><div class="tl-badge">Bài 6</div><div><strong>AI có trách nhiệm:</strong> Đối sánh chính sách 3 trường đại học, lập nhật ký minh bạch và đúc kết 6 nguyên tắc vàng.</div></div>
+          </div>
         </div>
       </div>
 
+      <!-- 3. ĐIỂM TÂM ĐẮC NHẤT & THÁCH THỨC KHI XÂY DỰNG PORTFOLIO -->
+      <div class="section-block">
+        <div class="section-heading">
+          <div class="heading-with-num">
+            <div class="goal-num">03</div>
+            <h2>Điểm tâm đắc nhất &amp; Thách thức khi xây dựng Portfolio</h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge badge-ok" style="margin-bottom:10px;">Điểm tâm đắc nhất</span>
+            <h3 style="margin-bottom:12px;">Những điều mình hài lòng nhất ở Portfolio này</h3>
+            <ul class="summary-list">
+              <li><strong>Trung thực với quá trình học và tư duy phản biện:</strong> Thay vì chỉ chọn phần kết quả đẹp nhất, mình giữ lại cả những lỗi thực tế đã phát hiện — như toán tử <code>NOT</code> trên Google Search hay lỗi đồng hồ <code>25–0–50</code> của Canva AI — để minh chứng rõ cách kiểm chứng và cải tiến.</li>
+              <li><strong>Bố cục thống nhất &amp; dấu ấn thẩm mỹ riêng:</strong> Toàn bộ giao diện dùng tông Be – Kem – Cát – Espresso kết hợp cặp font <em>Lora</em> và <em>Be Vietnam Pro</em>, dễ đọc trên cả máy tính lẫn điện thoại và tạo cảm giác chỉn chu đúng phong cách hồ sơ học thuật.</li>
+              <li><strong>Tích hợp mục "Minh chứng bài làm" trực quan:</strong> Giảng viên có thể bấm xem trực tiếp cả 8 tệp PDF nộp LMS ngay trong web mà không phải chuyển qua lại nhiều đường link rời, kèm nút xuất PDF khổ A4 dùng được ngay.</li>
+              <li><strong>Chủ động biên tập nội dung sạch sẽ:</strong> Toàn bộ lỗi chính tả, tên tệp chưa thống nhất hay các khung hướng dẫn kỹ thuật thừa đều được rà soát và tinh gọn lại trước khi hoàn thiện bản cuối.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-warn" style="margin-bottom:10px;">Thách thức khi xây dựng Portfolio</span>
+            <h3 style="margin-bottom:12px;">Những khó khăn thực tế và cách mình vượt qua</h3>
+            <ul class="summary-list">
+              <li><strong>Thất lạc một số ảnh rời cũ:</strong> Khi tổng hợp lại dữ liệu, vài ảnh gốc (như ảnh thư mục con Bài 1 hay PNG rời của Infographic) đã bị xóa khỏi máy. Mình xử lý bằng cách chụp lại từ báo cáo gốc, gỡ bỏ khung ảnh không còn dữ liệu để tránh ô trống và dẫn chiếu chi tiết sang tệp PDF minh chứng.</li>
+              <li><strong>Lỗi đặt tên tệp và lặp đuôi khi tải lên GitHub:</strong> Vì Windows mặc định ẩn đuôi tệp nên mình từng gặp lỗi <code>.jpg.jpg</code>, <code>.pdf.pdf</code> hoặc sao chép dính cả tiền tố thư mục (<code>imagesbai1-...</code>, <code>docsbai1b-...</code>). Sau khi bật hiển thị phần mở rộng tệp và đối chiếu lại từng ký tự với mã nguồn, web mới nhận đủ ảnh và PDF.</li>
+              <li><strong>Nhầm lẫn khi xóa tệp &amp; độ trễ cập nhật trên Vercel:</strong> Mình từng tưởng bấm xóa trên GitHub là xong nhưng tải lại trang vẫn thấy tệp cũ do thiếu bước xác nhận <em>Commit changes</em> lần hai trên nhánh <code>main</code>, đồng thời gặp bộ nhớ đệm trình duyệt làm web chưa hiện bản mới. Cách khắc phục là kiểm tra lịch sử commit, theo dõi tab <em>Deployments</em> trên Vercel và kiểm thử lại bằng <code>Ctrl + F5</code> / cửa sổ ẩn danh.</li>
+              <li><strong>Khớp nối đồng bộ giữa code và tài nguyên:</strong> Việc vừa quản lý nội dung 6 bài, vừa giữ cho đường dẫn ảnh/PDF khớp chính xác và cân bằng thẩm mỹ mất nhiều lần chỉnh sửa nhất — nhưng cũng giúp mình rèn tính cẩn thận hơn hẳn.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- KHỐI KẾT -->
       <div class="card section-block" style="background:linear-gradient(135deg, var(--bg-sand), var(--bg-surface)); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px;">
         <div>
           <h3 style="font-family:'Lora',Georgia,serif; margin-bottom:4px;">Nguyễn Thị Trà My · MSSV 25030734</h3>
@@ -2162,7 +2242,7 @@
        ================================================================= -->
   <script>
     /* =================================================================
-1. CẤU HÌNH DỄ CHỈNH SỬA (AVATAR & 8 TỆP LMS)
+       1. CẤU HÌNH DỄ CHỈNH SỬA (AVATAR & 8 TỆP LMS)
        ================================================================= */
     const AVATAR_CONFIG = {
       primary: 'images/avatar.jpg',
@@ -2295,7 +2375,7 @@
     let lbIndex = 0;
 
     /* =================================================================
-2. TIỆN ÍCH CHUNG (TOAST, COPY, MODALS)
+       2. TIỆN ÍCH CHUNG (TOAST, COPY, MODALS)
        ================================================================= */
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -2317,7 +2397,13 @@
         document.execCommand('copy');
         showToast('Đã sao chép: ' + text);
       } catch (err) {
-        showToast('Không thể sao chép tự động');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast('Đã sao chép: ' + text))
+            .catch(() => showToast('Không thể sao chép tự động'));
+        } else {
+          showToast('Không thể sao chép tự động');
+        }
       }
       document.body.removeChild(input);
     }
@@ -2340,7 +2426,7 @@
     }
 
     /* =================================================================
-3. AVATAR THÔNG MINH (jpg -> png -> placeholder hướng dẫn)
+       3. AVATAR THÔNG MINH (jpg -> png -> placeholder hướng dẫn)
        ================================================================= */
     function initAvatar() {
       const img = document.getElementById('avatarImg');
@@ -2376,7 +2462,7 @@
     }
 
     /* =================================================================
-4. SMART IMAGE SLOTS & LIGHTBOX
+       4. SMART IMAGE SLOTS & LIGHTBOX
        ================================================================= */
     function renderImageSlot(src, alt, caption, ratioHint) {
       const safeSrc = src.replace(/'/g, "\\'");
@@ -2442,7 +2528,7 @@
     }
 
     /* =================================================================
-5. MINH CHỨNG BÀI LÀM (LMS) & DOCUMENT VIEWER MODAL
+       5. MINH CHỨNG BÀI LÀM (LMS) & DOCUMENT VIEWER MODAL
        ================================================================= */
     function renderLMSGrid() {
       const grid = document.getElementById('lmsGrid');
@@ -2521,7 +2607,7 @@
     }
 
     /* =================================================================
-6. ĐIỀU HƯỚNG SPA & LỌC DỰ ÁN
+       6. ĐIỀU HƯỚNG SPA & LỌC DỰ ÁN
        ================================================================= */
     function navigateTo(targetHash, updateHash = true) {
       document.querySelectorAll('.page-section').forEach((p) => p.classList.remove('active'));
@@ -2591,14 +2677,20 @@
       }
     });
 
-    window.addEventListener('DOMContentLoaded', () => {
-      initAvatar();
-      renderAllGalleries();
-      renderLMSGrid();
+    function syncFromHash() {
       const hash = window.location.hash.replace('#', '');
       if (['gioi-thieu', 'du-an', 'minh-chung', 'tong-ket'].includes(hash)) {
         navigateTo(hash, false);
       }
+    }
+
+    window.addEventListener('hashchange', syncFromHash);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initAvatar();
+      renderAllGalleries();
+      renderLMSGrid();
+      syncFromHash();
     });
   </script>
 </body>
